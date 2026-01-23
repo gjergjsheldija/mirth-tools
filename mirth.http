@@ -1,0 +1,31 @@
+### Login
+POST https://localhost:8443/api/users/_login
+Accept: application/json
+X-Requested-With: OpenAPI
+Content-Type: application/x-www-form-urlencoded
+
+username = admin &
+password = admin
+
+### Upload a channel
+POST https://localhost:8443/api/channels
+Accept: application/json
+X-Requested-With: OpenAPI
+Content-Type: application/xml
+
+< ./mirth/transformation/fhir_processor.xml
+
+### Get channels
+GET https://localhost:8443/api/channels?includeCodeTemplateLibraries=false
+Accept: application/xml
+X-Requested-With: OpenAPI
+
+### Start Channel
+POST https://localhost:8443/api/channels/_deploy
+Accept: application/json
+X-Requested-With: OpenAPI
+Content-Type: application/xml
+
+<set>
+    <string>5caf32a1-cf5f-44e5-8524-740f15a4aeac</string>
+</set>

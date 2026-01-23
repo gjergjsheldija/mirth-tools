@@ -1,0 +1,3 @@
+{
+  "message" : " [class ValidationResponse {\n    type: ERROR\n    error: Application internal error\n    line_number: MSH-6(0)\n    description: Validation failed: Primitive value 'aaaaaa' requires to be empty or a HL7 datetime string\n}]"
+}

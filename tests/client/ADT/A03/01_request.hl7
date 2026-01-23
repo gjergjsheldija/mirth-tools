@@ -1,0 +1,12 @@
+MSH|^~\&|DynamicMED|Verwaltung|EGATE|Kommunikationsserver|20220204073156||ADT^A03|10827325|P|2.4|||NE|NE|CH|
+EVN|A03|20220204073004||||20220204073004|
+PID|1||1179286^^^DynamicMED||Nachname^Vorname^^F^Frau^^L^^^202202020000&202202030000^||201202180000|002|||Weg 1^^Schweden^ZH^8404^CH^H^^^^^202301030000&202402040000^||~+41 76 203 32 01^ORN^CP^^^^^^||DES|||||||||001|1|CH||CU||||||||DES|||
+PV1|1|AMB|TRI_PA_NMA^9500^^6399^0^^^^MEDIZIN|NOT||^^^^^^^^|17347^^^^^^^|5000661^^^^^Herr^^|5651832^Sieber^Cornel^^SJ8^Herr^Prof.^|||KRANK||SELBST|AMBBEH|Nein||TARPSY_ÜL|901412825|ALG|KV|||COVID-19||||||||||||ARZT|ALLTAG^20220204||MEDIZIN||DEF||ALLTAG|20220204073004|20220204200000|||||0|V||
+PV2||2|J98.9^Atemwegskrankheit, nicht näher bezeichnet||||0|||||INFPCOVID|||||||||||||||||||||||||||||^||N|
+Z01|1|901412825|9500^^TRI_PA_NMA|ALG|KV|AMB|20220204|20220204|073004|200000|6399|5651832|20220204073005|AUS|
+CON|1|EPD|||| |||0|W|B|||||||||||||Zechmann,Ellie Sophie|1|
+OBX|1|RP|httpNAVFallKarte^^NAV||https://erpweb17p.ch:443/NAV_2017_PROD/WebClient?company=Kantonsspital%20Winterthur\T\page=3014311\T\bookmark=12%3br%2f4tAACH2Xe6NQ%3d%3d||||||O|
+OBX|2|RP|httpNAVPatKarte^^NAV||https://erpweb17p.ch:443/NAV_2017_PROD/WebClient?company=Kantonsspital%20Winterthur\T\page=3014304\T\bookmark=25%3bEgAAAAJ7BzEAMQA3ADkAMgA4ADY%3d||||||O|
+OBX|3|ST|ErwarteterGeburtstermin^^NAV||0000||||||O|
+OBX|4|ST|StatusCodierung^^NAV||OFFEN||||||O|
+OBX|5|ST|GeneralConsent^^NAV||NICHTANGEF||||||O|

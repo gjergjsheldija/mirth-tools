@@ -1,0 +1,31 @@
+MSH|^~\&|SendingApp|SendingFac|ReceivingApp|ReceivingFac|20240822103000||ADT^A01|123456|P|2.3
+EVN|A01|200708181123||
+PID|1||PATID1234^5^M11^ADT1^MR^GOOD HEALTH HOSPITAL~123456789^^^USSSA^SS||EVERYMAN^ADAM^A^III||19610615|M||C|2222 HOME STREET^^GREENSBORO^NC^27401-1020|GL|(555) 555-2004|(555)555-2004||S||PATID12345001^2^M10^ADT1^AN^A|444333333|987654^NC|
+NK1|1|NUCLEAR^NELDA^W|SPO^SPOUSE||||NK^NEXT OF KIN
+PV1|1|I|2000^2012^01||||004777^ATTEND^AARON^A|||SUR||||ADM|A0|
+
+
+
+
+MSH|^~\&|Unity|KSW|SynedraAIM|Synedra|aaaaaa||MDM^T02|9999|P|2.4|||NE|NE|CH|8859/1|
+
+var errors = {}
+// Sysntax validation
+var obj = new Packages.com.gjergjsheldija.hl7v2validation.Hl7Validation();
+
+var result = obj.validateMessageSyntax("ER7", msg );
+errors.message = " " + result;
+msg = errors;
+
+
+if( !errors ) {
+	//FHIR Conversion
+	const HL7_TO_FHIR_CONVERTER = new Packages.io.github.linuxforhealth.hl7.HL7ToFHIRConverter();
+	try {
+		msg = HL7_TO_FHIR_CONVERTER.convert(msg); // generated a FHIR output
+		globalMap.put('resourceType', JSON.parse(msg).resourceType);
+	} catch (error) {
+		logger.error("Failed to convert HL7 Message to FHIR: [" + error + "]");
+	}
+
+}

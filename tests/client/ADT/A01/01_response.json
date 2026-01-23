@@ -1,0 +1,136 @@
+{
+  "resourceType": "Bundle",
+  "id": "${json-unit.ignore}",
+  "meta": {
+    "lastUpdated": "${json-unit.ignore}"
+  },
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "meta": {
+          "extension": [
+            {
+              "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-event-trigger",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0003",
+                    "code": "A01"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-type",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0076",
+                    "code": "ADT"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-id",
+              "valueString": "8893914"
+            },
+            {
+              "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-data-model-version",
+              "valueString": "2.4"
+            },
+            {
+              "url": "http://ibm.com/fhir/cdm/StructureDefinition/process-client-id",
+              "valueString": "DynamicMED"
+            }
+          ]
+        },
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/patient-religion",
+            "valueCodeableConcept": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v3-ReligiousAffiliation",
+                  "display": "Invalid input: code 'RUORTH' could not be mapped to values in system 'http://terminology.hl7.org/CodeSystem/v3-ReligiousAffiliation' with original display 'null' and version 'null'."
+                }
+              ]
+            }
+          }
+        ],
+        "identifier": [
+          {
+            "system": "urn:id:DynamicMED",
+            "value": "239651"
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "SS",
+                  "display": "Social Security number"
+                }
+              ]
+            },
+            "value": "756.8206.1440.49"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Miladinovic",
+            "prefix": [
+              "Herr"
+            ],
+            "suffix": [
+              "H"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "use": "home"
+          },
+          {
+            "system": "phone",
+            "use": "mobile"
+          }
+        ],
+        "gender": "unknown",
+        "birthDate": "1960-03-30",
+        "address": [
+          {
+            "city": "Winterthur",
+            "state": "ZH",
+            "postalCode": "8408",
+            "country": "CH"
+          }
+        ],
+        "maritalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-MaritalStatus",
+              "display": "Invalid input: code 'GET' could not be mapped to values in system 'http://terminology.hl7.org/CodeSystem/v3-MaritalStatus' with original display 'null' and version 'null'."
+            }
+          ]
+        },
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "code": "DES"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+site_name: Hl7v2 Transformations
+repo_url: https://github.com/gjergjsheldija/mirth-tools
+repo_name: Hl7v2 - FHIR transformations
+copyright: Gjergj Sheldija (c)
+
+nav:
+  - Readme: index.md
+  - Transformations:
+      - Client Name:
+          - 'ADT_A01 - Admit/visit notification': client/adt_a01.md
+          - 'ADT_A03 - Discharge/End Visit': client/adt_a03.md
+
+theme:
+  name: material
+  palette:
+    scheme: default
+    primary: blue grey
+  language: en
+  icon:
+    repo: fontawesome/brands/git-alt
+  features:
+    - navigation.sections
+    - toc.integrate
+
+extra:
+  generator: false
+
+plugins:
+  - render_swagger
+  - search
+  - include-markdown
+  - with-pdf
+
+markdown_extensions:
+  - tables
+  - pymdownx.tabbed:
+      alternate_style: true
