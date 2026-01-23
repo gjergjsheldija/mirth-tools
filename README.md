@@ -170,7 +170,7 @@ The file `mirth.http` contains examples on how to ues the Mirth API.
 
 # Documentation
 
-All the transformations shipped **must** have an accompanying documentation. The documentation is written in markdonw.
+All the transformations shipped **must** have an accompanying documentation. The documentation is written in markdown.
 MkDocs is used to generate the documentation. The structure of hte documentation is the same as the one of the tests.
 
 The documentation can be accessed into two ways : static and dynamic.
