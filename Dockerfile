@@ -17,4 +17,4 @@ COPY --from=build /app/target/lib /app/lib
 
 RUN mkdir /results
 
-CMD ["java", "-cp", "hl7v2testing-0.0.1.jar:lib/*", "com.clinomic.hl7v2testing.Hl7Testing"]
+CMD ["java", "-cp", "hl7v2testing-0.0.1.jar:lib/*", "com.gjergjsheldija.hl7v2testing.Hl7Testing"]
