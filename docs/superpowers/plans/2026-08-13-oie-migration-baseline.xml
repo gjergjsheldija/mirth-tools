@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite name="Mirth Transformation Tests" tests="4"><testcase name="/tests/client/MSH/01_request.hl7"/><testcase name="/tests/client/PID/01_request.hl7"/><testcase name="/tests/client/ADT/A01/01_request.hl7"/><testcase name="/tests/client/ADT/A03/01_request.hl7"/></testsuite>
