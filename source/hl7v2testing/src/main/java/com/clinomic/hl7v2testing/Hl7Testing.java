@@ -1,5 +1,5 @@
 /**
- * MIRTH Hl7v2 Testing
+ * OIE Hl7v2 Testing
  * <p>
  * Copyright (c) 2024, Gjergj sheldija
  * All rights reserved.
@@ -74,20 +74,20 @@ public class Hl7Testing {
     }
 
     private static void setup() throws HL7Exception {
-        String mirthHost = System.getenv().get("MIRTH_HOST");
-        int mirthHl7Port = Integer.parseInt(System.getenv().get("MIRTH_HL7_PORT"));
+        String engineHost = System.getenv().get("ENGINE_HOST");
+        int engineHl7Port = Integer.parseInt(System.getenv().get("ENGINE_HL7_PORT"));
         int wiremockPort = Integer.parseInt(System.getenv().get("WIREMOCK_PORT"));
         boolean useTls = Boolean.parseBoolean(System.getenv().get("USE_TLS"));
         testLocation = System.getenv().get("TEST_LOCATION");
 
-        log.info("Mirth host : {}", mirthHost);
-        log.info("Mirth port : {}", mirthHl7Port);
+        log.info("Engine host : {}", engineHost);
+        log.info("Engine port : {}", engineHl7Port);
         log.info("Wiremock port : {}", wiremockPort);
         log.info("TLS : {}", useTls);
         log.info("Tests location : {}", testLocation);
 
         context = new DefaultHapiContext();
-        connection = context.newClient(mirthHost, mirthHl7Port, useTls);
+        connection = context.newClient(engineHost, engineHl7Port, useTls);
 
         wireMockServer = new WireMockServer(
                 options()
@@ -186,7 +186,7 @@ public class Hl7Testing {
 
         Document doc = docBuilder.newDocument();
         Element rootElement = doc.createElement("testsuite");
-        rootElement.setAttribute("name", "Mirth Transformation Tests");
+        rootElement.setAttribute("name", "OIE Transformation Tests");
         rootElement.setAttribute("tests", String.valueOf(results.size()));
         doc.appendChild(rootElement);
 
