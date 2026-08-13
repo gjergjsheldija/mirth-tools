@@ -1,4 +1,510 @@
 {
+  "resourceType": "Bundle",
   "type": "collection",
-  "resourceType": "Bundle"
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:efecde19-b6e6-3d55-b6bf-7fb11b5135c8",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "${json-unit.ignore}",
+        "identifier": [
+          {
+            "system": "urn:id:DynamicMED",
+            "value": "1179286"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Nachname",
+            "given": [
+              "Vorname"
+            ],
+            "prefix": [
+              "Frau"
+            ],
+            "period": {
+              "start": "2022-02-02T00:00:00.000Z",
+              "end": "2022-02-03T00:00:00.000Z"
+            }
+          }
+        ],
+        "birthDate": "2012-02-18",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/patient-nationality",
+            "extension": [
+              {
+                "url": "code",
+                "valueCodeableConcept": {
+                  "coding": [
+                    {
+                      "code": "CU",
+                      "display": "Cuba",
+                      "system": "urn:iso:std:iso:3166"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "gender": "unknown",
+        "address": [
+          {
+            "line": [
+              "Weg 1"
+            ],
+            "city": "Schweden",
+            "state": "ZH",
+            "postalCode": "8404",
+            "period": {
+              "start": "2023-01-03T00:00:00.000Z",
+              "end": "2024-02-04T00:00:00.000Z"
+            }
+          }
+        ],
+        "telecom": [
+          {
+            "use": "home"
+          },
+          {
+            "value": "+41 76 203 32 01",
+            "system": "phone",
+            "use": "home"
+          }
+        ],
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "code": "de-CH",
+                  "display": "German (Switzerland)",
+                  "system": "urn:ietf:bcp:47"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ],
+        "multipleBirthInteger": 1
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Patient/efecde19-b6e6-3d55-b6bf-7fb11b5135c8"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:2710dfe7-07dd-3ff8-acbf-f9564f49ce56",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "${json-unit.ignore}",
+        "code": {
+          "coding": [
+            {
+              "code": "J98.9",
+              "display": "Atemwegskrankheit, nicht näher bezeichnet",
+              "system": "http://fhir.de/CodeSystem/dimdi/icd-10-gm"
+            }
+          ]
+        },
+        "encounter": {
+          "reference": "Encounter/64b1b412-c6cb-3e2d-aa96-1e7d17b48db2"
+        },
+        "subject": {
+          "reference": "Patient/efecde19-b6e6-3d55-b6bf-7fb11b5135c8",
+          "type": "Patient"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/2710dfe7-07dd-3ff8-acbf-f9564f49ce56"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:64b1b412-c6cb-3e2d-aa96-1e7d17b48db2",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "${json-unit.ignore}",
+        "class": {
+          "code": "AMB",
+          "display": "ambulatory",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+        },
+        "status": "finished",
+        "identifier": [
+          {
+            "use": "official",
+            "system": "urn:id:extID",
+            "value": "20220204073156-httpNAVFallKarte-NAV"
+          }
+        ],
+        "location": [
+          {
+            "status": "completed",
+            "location": {
+              "reference": "Location/6f4155a8-84a1-367b-938a-efa52222e2cc"
+            },
+            "period": {
+              "end": "2022-02-04",
+              "start": "2022-02-04"
+            }
+          }
+        ],
+        "type": [
+          {
+            "coding": [
+              {
+                "code": "NOT",
+                "display": "Notfall",
+                "system": "http://sample.ch/fhir/CodeSystem/sample-admissiontype"
+              }
+            ]
+          },
+          {
+            "coding": [
+              {
+                "code": "TARPSY_ÜL",
+                "display": "Tarpsy Überlieger 2018_2019",
+                "system": "http://sample.ch/fhir/CodeSystem/sample-patienttype"
+              }
+            ]
+          }
+        ],
+        "hospitalization": {
+          "admitSource": {
+            "coding": [
+              {
+                "code": "SELBST",
+                "display": "SELBST",
+                "system": "https://sample.ch/fhir/CodeSystem/sample-hospitalization"
+              }
+            ],
+            "text": "SELBST"
+          },
+          "dischargeDisposition": {
+            "coding": [
+              {
+                "code": "ARZT",
+                "display": "ARZT",
+                "system": "https://www.sample.ch/fhir/CodeSystem/discharge-disposition"
+              }
+            ],
+            "text": "ARZT"
+          }
+        },
+        "participant": [
+          {
+            "type": [
+              {
+                "coding": [
+                  {
+                    "code": "ATND",
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType",
+                    "display": "attender"
+                  }
+                ],
+                "text": "attending"
+              }
+            ],
+            "individual": {
+              "reference": "Practitioner/4ac63c58-eee9-3f58-8ea7-5d9692a48eb3"
+            }
+          },
+          {
+            "type": [
+              {
+                "coding": [
+                  {
+                    "code": "REF",
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType"
+                  }
+                ],
+                "text": "referrer"
+              }
+            ],
+            "individual": {
+              "reference": "Practitioner/abbd453d-f043-3d5b-adea-89b7425f9af2"
+            }
+          },
+          {
+            "type": [
+              {
+                "coding": [
+                  {
+                    "code": "CON",
+                    "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType"
+                  }
+                ],
+                "text": "consultant"
+              }
+            ],
+            "individual": {
+              "reference": "urn:uuid:bb420217-9390-34f5-9898-1299de0d443f"
+            }
+          }
+        ],
+        "period": {
+          "start": "2022-02-04T07:30:04.000Z",
+          "end": "2022-02-04T20:00:00.000Z"
+        },
+        "diagnosis": [
+          {
+            "condition": {
+              "reference": "Condition/2710dfe7-07dd-3ff8-acbf-f9564f49ce56"
+            },
+            "use": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/diagnosis-role",
+                  "code": "AD",
+                  "display": "Admission diagnosis"
+                }
+              ]
+            }
+          }
+        ],
+        "reasonCode": [
+          {
+            "coding": [
+              {
+                "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+                "code": "J98.9",
+                "display": "Atemwegskrankheit, nicht näher bezeichnet"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/efecde19-b6e6-3d55-b6bf-7fb11b5135c8"
+        },
+        "serviceProvider": {
+          "reference": "Organization/9b9ababe-9c18-3322-8f43-7a0c870e5f06"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Encounter/64b1b412-c6cb-3e2d-aa96-1e7d17b48db2"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:6f4155a8-84a1-367b-938a-efa52222e2cc",
+      "resource": {
+        "resourceType": "Location",
+        "id": "${json-unit.ignore}",
+        "name": "TRI_PA_NMA",
+        "managingOrganization": {
+          "reference": "Organization/fb5789cf-c15a-3e69-a39f-415b2ebf5658"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Location/6f4155a8-84a1-367b-938a-efa52222e2cc"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4ac63c58-eee9-3f58-8ea7-5d9692a48eb3",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "${json-unit.ignore}",
+        "identifier": [
+          {
+            "system": "http://sample.ch/fhir/practitioner",
+            "value": "17347"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Practitioner/4ac63c58-eee9-3f58-8ea7-5d9692a48eb3"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:abbd453d-f043-3d5b-adea-89b7425f9af2",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "${json-unit.ignore}",
+        "identifier": [
+          {
+            "system": "http://sample.ch/fhir/practitioner",
+            "value": "5000661"
+          }
+        ],
+        "name": [
+          {
+            "prefix": [
+              "Herr"
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Practitioner/abbd453d-f043-3d5b-adea-89b7425f9af2"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:bb420217-9390-34f5-9898-1299de0d443f",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "${json-unit.ignore}",
+        "identifier": [
+          {
+            "system": "http://sample.ch/fhir/practitioner",
+            "value": "5651832"
+          }
+        ],
+        "name": [
+          {
+            "family": "Sieber",
+            "given": [
+              "Cornel"
+            ],
+            "suffix": [
+              "SJ8"
+            ],
+            "prefix": [
+              "Herr"
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Practitioner/bb420217-9390-34f5-9898-1299de0d443f"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:fb5789cf-c15a-3e69-a39f-415b2ebf5658",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "${json-unit.ignore}",
+        "identifier": [
+          {
+            "value": "fb5789cf-c15a-3e69-a39f-415b2ebf5658"
+          }
+        ],
+        "type": [
+          {
+            "coding": [
+              {
+                "code": "prov",
+                "display": "Healthcare Provider",
+                "system": "http://terminology.hl7.org/CodeSystem/organization-type"
+              }
+            ]
+          }
+        ],
+        "name": "6399"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Organization/fb5789cf-c15a-3e69-a39f-415b2ebf5658"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9b9ababe-9c18-3322-8f43-7a0c870e5f06",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "${json-unit.ignore}",
+        "identifier": [
+          {
+            "value": "9b9ababe-9c18-3322-8f43-7a0c870e5f06"
+          }
+        ],
+        "type": [
+          {
+            "coding": [
+              {
+                "code": "dept",
+                "display": "Hospital Department",
+                "system": "http://terminology.hl7.org/CodeSystem/organization-type"
+              }
+            ]
+          }
+        ],
+        "name": "TRI_PA_NMA",
+        "partOf": {
+          "reference": "Organization/fb5789cf-c15a-3e69-a39f-415b2ebf5658"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Organization/9b9ababe-9c18-3322-8f43-7a0c870e5f06"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4c56baf7-df2e-362f-92a3-26e79fc482c0",
+      "resource": {
+        "resourceType": "Claim",
+        "id": "${json-unit.ignore}",
+        "status": "active",
+        "type": {
+          "coding": [
+            {
+              "code": "institutional",
+              "display": "Institutional",
+              "system": "http://terminology.hl7.org/CodeSystem/claim-type"
+            }
+          ]
+        },
+        "use": "claim",
+        "created": "2022-02-04T07:30:04.000Z",
+        "priority": {
+          "coding": [
+            {
+              "code": "normal",
+              "display": "Normal",
+              "system": "http://terminology.hl7.org/CodeSystem/processpriority"
+            }
+          ]
+        },
+        "insurance": [
+          {
+            "sequence": 20220204,
+            "focal": true,
+            "coverage": {
+              "extension": [
+                {
+                  "valueCode": "unknown",
+                  "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason"
+                }
+              ]
+            },
+            "businessArrangement": "ALG"
+          }
+        ],
+        "item": [
+          {
+            "sequence": 40440408,
+            "encounter": [
+              {
+                "reference": "Encounter/64b1b412-c6cb-3e2d-aa96-1e7d17b48db2"
+              }
+            ],
+            "productOrService": {
+              "coding": [
+                {
+                  "code": "99555",
+                  "display": "Expense",
+                  "system": "http://terminology.hl7.org/CodeSystem/ex-USCLS"
+                }
+              ]
+            }
+          }
+        ],
+        "patient": {
+          "reference": "Patient/efecde19-b6e6-3d55-b6bf-7fb11b5135c8"
+        },
+        "provider": {
+          "reference": "Organization/fb5789cf-c15a-3e69-a39f-415b2ebf5658"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Claim/4c56baf7-df2e-362f-92a3-26e79fc482c0"
+      }
+    }
+  ]
 }
