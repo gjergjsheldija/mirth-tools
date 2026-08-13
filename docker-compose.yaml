@@ -4,8 +4,8 @@ services:
       context: .
       target: runner
     environment:
-      - MIRTH_HOST=mirth
-      - MIRTH_HL7_PORT=6661
+      - ENGINE_HOST=engine
+      - ENGINE_HL7_PORT=6661
       - WIREMOCK_PORT=8089
       - USE_TLS=false
       - TEST_LOCATION=/tests
@@ -16,10 +16,14 @@ services:
     ports:
       - 8089:8089
     depends_on:
-      - mirth
+      - engine
 
-  mirth:
-    image: nextgenhealthcare/connect:4.5.1
+  engine:
+    build:
+      context: ./engine
+      args:
+        BASE_IMAGE_TAG: 17.0.15_6-jre-alpine
+        OIE_RELEASE_URL: https://github.com/OpenIntegrationEngine/engine/releases/download/v4.6.0/oie_unix_4_6_0.tar.gz
     environment:
       - DATABASE=postgres
       - DATABASE_URL=jdbc:postgresql://db:5432/mirthdb
@@ -36,8 +40,8 @@ services:
       - 8443:8443/tcp
       - 6661:6661/tcp
     volumes:
-      - ./mirth/custom-lib:/opt/connect/custom-lib
-      - ./mirth/profile:/opt/connect/profile
+      - ./engine/custom-lib:/opt/engine/custom-lib
+      - ./engine/profile:/opt/engine/profile
     depends_on:
       - db
 
