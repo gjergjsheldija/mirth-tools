@@ -2,12 +2,12 @@
 
 # Introduction
 
-This is a utility to help with simplifying the unit testing of Mirth transformation jobs.
+This is a utility to help with simplifying the unit testing of OIE transformation jobs.
 The utility generates a JUnit file which can then be shipped to Jira and merged to the ticket.
 
 ## Pre requisites
 
-The following must be installed on the machine before starting to work with the Mirth testing utility :  
+The following must be installed on the machine before starting to work with the OIE testing utility :  
 - docker
 - docker compose
 - make
@@ -60,11 +60,11 @@ Example :
 
 # Running the tests
 
-## Running Mirth
+## Running the engine
 
 Run `make start` in a console.
-What is happening is the following. he utility comes with a `docker-compose` file which contains a clean Mirth and preloads a couple of
-useful jars into it. The pre-loaded jars are the ones in the folder `mirth\custom-lib`. 
+What is happening is the following. he utility comes with a `docker-compose` file which contains a clean OIE engine and preloads a couple of
+useful jars into it. The pre-loaded jars are the ones in the folder `engine\custom-lib`. 
 In case you need to load your own custom jars, please put them there.
 
 ## Loading a custom transformation
@@ -93,7 +93,7 @@ accept: application/json
 X-Requested-With: OpenAPI
 Content-Type: application/xml
 
-< ./mirth/transformation/fhir_processor.xml
+< ./engine/transformation/fhir_processor.xml
 ```
 
 3. Deploy the Channel
@@ -117,19 +117,19 @@ Content-Type: application/xml
 </channel>
 ```
 
-The full Mirth API can be accessed [here](https://localhost:8443/api/) after starting Mirth.
+The full OIE API can be accessed [here](https://localhost:8443/api/) after starting the engine.
 
 
 ## Running the tests
 
-Once mirth is started and channels are loaded. The test can be run via `make run-tests`.
+Once the engine is started and channels are loaded. The test can be run via `make run-tests`.
 It will generate a file named `report.xml` inside the `results` folder.
 This file can be pushed to Jira and attached to the working ticket, or can be used to visualize the 
 changes.
 
 ## Stopping the running application
 
-In order to stop the running Mirth you need to run the following command in the console `make stop`.
+In order to stop the running engine you need to run the following command in the console `make stop`.
 
 
 ## Fixing issues in the running tests
@@ -159,14 +159,14 @@ The content of hte repository is as follows :
 
 | directory              | contents                                                                    |
 |------------------------|-----------------------------------------------------------------------------|
-| mirth                  | contains both the jars and a sample channel with transformations            |
+| engine                 | contains both the jars and a sample channel with transformations            |
 | results                | the results of hte tests are stored here in junit format                    |
-| source.hl7v2testing    | contains hte source code of the mirth testing utility                       |
-| source.hl7v2validation | contains hte source code of the mirth validation library                    |
-| tests                  | contains test examples for the transformation contained in the mirth folder |
+| source.hl7v2testing    | contains hte source code of the OIE testing utility                         |
+| source.hl7v2validation | contains hte source code of the OIE validation library                      |
+| tests                  | contains test examples for the transformation contained in the engine folder |
 
 
-The file `mirth.http` contains examples on how to ues the Mirth API.
+The file `mirth.http` contains examples on how to ues the OIE API.
 
 # Documentation
 
@@ -190,7 +190,7 @@ In order to generate static documentation, run `make docs-serve`. The website is
 
 There are multiple ways to validate an Hl7v2 message : standard syntax, via profiles or via rulesets.
 The following solution enables syntax and profile validation
-In order to enable validation the file `hl7v2validation-0.0.1.jar` must be loaded in mirth.
+In order to enable validation the file `hl7v2validation-0.0.1.jar` must be loaded in the engine.
 
 ## Syntax validation
 
@@ -252,7 +252,7 @@ An example unit test is present in `tests\client\PID`.
 
 # Hacking
 
-In case you want to send an HL7v2 message as a test to check the functionality of Mirth, you can use the 
+In case you want to send an HL7v2 message as a test to check the functionality of the engine, you can use the 
 following example : `echo -n -e "\x0b$(cat 01_request.hl7)\x1c\x0d" | nc -q1 localhost 6661 | less`
 
 The Makefile contains the following commands 

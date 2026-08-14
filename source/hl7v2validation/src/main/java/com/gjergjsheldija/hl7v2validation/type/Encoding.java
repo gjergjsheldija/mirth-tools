@@ -1,5 +1,5 @@
 /**
- * MIRTH Hl7v2 Validation
+ * OIE Hl7v2 Validation
  * <p>
  * Copyright (c) 2024, Gjergj Sheldija
  * All rights reserved.

@@ -19,7 +19,7 @@ build: ## Build the container
 .PHONY: build
 
 start: ## Start the tests
-	docker compose -p ${APPLICATION_NAME} up -d --remove-orphans mirth
+	docker compose -p ${APPLICATION_NAME} up -d --remove-orphans engine
 .PHONY: start
 
 run-tests: ## Run the unit tests

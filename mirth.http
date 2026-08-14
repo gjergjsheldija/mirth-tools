@@ -13,7 +13,7 @@ Accept: application/json
 X-Requested-With: OpenAPI
 Content-Type: application/xml
 
-< ./mirth/transformation/fhir_processor.xml
+< ./engine/transformation/fhir_processor.xml
 
 ### Get channels
 GET https://localhost:8443/api/channels?includeCodeTemplateLibraries=false
